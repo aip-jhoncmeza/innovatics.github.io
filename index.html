@@ -1,3 +1,536 @@
-<html>
-  <title>mi web github</title>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Currículum · Portafolio – Docente de Innovación Pedagógica</title>
+<meta name="description" content="Portafolio profesional de docente de aula de innovación pedagógica. Lic. Educación Secundaria (Computación e Informática). Magíster en Tecnología Educativa."/>
+<style>
+  /* -------------------------
+     RESET + BASE
+     ------------------------- */
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#06b6d4;
+    --muted:#94a3b8;
+    --glass: rgba(255,255,255,0.03);
+    --glass-2: rgba(255,255,255,0.02);
+    --card-radius:16px;
+    --maxwidth:1100px;
+    --ff-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:var(--ff-sans);
+    background: linear-gradient(180deg, #071027 0%, #081226 45%, #081226 100%);
+    color:#e6eef8;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+    padding-top:72px;
+  }
+  a{color:var(--accent); text-decoration:none}
+  img{max-width:100%; display:block}
+
+  /* -------------------------
+     NAV
+     ------------------------- */
+  header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:50;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(8,12,24,0.65), rgba(8,12,24,0.25));
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav{
+    max-width:var(--maxwidth);
+    margin:0 auto;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    padding:14px 20px;
+  }
+  .brand{
+    display:flex; gap:12px; align-items:center;
+  }
+  .logo{
+    width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b5cf6);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:#02101a;
+    box-shadow: 0 6px 18px rgba(6,182,212,0.12);
+  }
+  nav{margin-left:auto; display:flex; gap:12px; align-items:center;}
+  nav a{padding:8px 12px;border-radius:8px;font-size:0.95rem;color:var(--muted)}
+  nav a.active, nav a:hover{background:var(--glass); color:#fff}
+
+  /* -------------------------
+     HERO
+     ------------------------- */
+  .container{max-width:var(--maxwidth); margin:40px auto; padding:28px;}
+  .hero{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:28px;
+    align-items:center;
+    margin-bottom:28px;
+  }
+  .card{
+    background: linear-gradient(180deg,var(--glass), var(--glass-2));
+    border-radius:var(--card-radius);
+    padding:22px;
+    box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .intro h1{
+    margin:0 0 6px 0;
+    font-size:1.6rem;
+    letter-spacing: -0.5px;
+  }
+  .role{color:var(--muted); margin-bottom:12px}
+  .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .badge{padding:6px 10px; border-radius:999px; font-size:0.85rem; background:rgba(255,255,255,0.03); color:var(--muted)}
+
+  /* -------------------------
+     PROFILE SIDEBAR
+     ------------------------- */
+  .profile{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .avatar{
+    width:100%; height:220px; border-radius:12px; background:
+    linear-gradient(120deg,#082737 0%, rgba(8,12,36,0.4) 100%);
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:var(--muted);
+    position:relative; overflow:hidden;
+  }
+  .avatar .initials{
+    font-weight:700; font-size:2.6rem; color:var(--accent);
+  }
+  .meta{display:flex; gap:10px; flex-direction:column}
+  .meta p{margin:0; color:var(--muted); font-size:0.92rem}
+  .contact{display:flex; gap:10px; flex-wrap:wrap}
+
+  /* -------------------------
+     SECTIONS
+     ------------------------- */
+  section{margin:22px 0}
+  h2{margin:0 0 12px 0;font-size:1.15rem}
+  .lead{color:var(--muted); margin-bottom:14px}
+
+  /* -------------------------
+     FUNCIONES LIST
+     ------------------------- */
+  .func-list{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  .func{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.02);
+  }
+  .func strong{display:block;color:#fff;margin-bottom:6px}
+
+  /* -------------------------
+     PORTFOLIO GRID
+     ------------------------- */
+  .controls{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap}
+  .filter-btn{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03); color:var(--muted); cursor:pointer}
+  .filter-btn.active{background:var(--accent); color:#02101a; font-weight:600; border:0}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .project{
+    perspective:1200px;
+    height:220px;
+  }
+  .card-inner{
+    width:100%; height:100%; transition: transform .7s; transform-style:preserve-3d; position:relative;
+  }
+  .project:hover .card-inner{ transform: rotateY(8deg) translateY(-6px) }
+  .front, .back{
+    position:absolute; inset:0; border-radius:10px; padding:14px;
+    backface-visibility:hidden; overflow:hidden;
+  }
+  .front{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .back{
+    background: linear-gradient(180deg, rgba(2,6,23,0.8), rgba(2,6,23,0.85));
+    transform: rotateY(180deg);
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .project h3{margin:0 0 8px 0; font-size:1rem}
+  .project p{margin:0; color:var(--muted); font-size:0.9rem}
+
+  /* BUTTON */
+  .btn{
+    display:inline-block; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer;
+    background:linear-gradient(90deg,var(--accent),#8b5cf6); color:#02101a; border:0;
+  }
+
+  /* -------------------------
+     MODAL
+     ------------------------- */
+  .modal{
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:80;
+    background: rgba(2,6,23,0.6);
+  }
+  .modal.open{display:flex}
+  .modal-content{
+    width:90%; max-width:900px; border-radius:12px; padding:18px; background:linear-gradient(180deg,#071627,#051022); border:1px solid rgba(255,255,255,0.03);
+  }
+
+  /* -------------------------
+     FOOTER
+     ------------------------- */
+  footer{padding:28px 0; color:var(--muted); text-align:center}
+
+  /* -------------------------
+     RESPONSIVE
+     ------------------------- */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr; }
+    .grid{grid-template-columns:repeat(2,1fr)}
+    body{padding-top:80px}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    nav{display:none}
+    .nav{padding:12px 14px}
+  }
+
+  /* small animation */
+  .typed { color:var(--accent); font-weight:700 }
+  .reveal{ opacity:0; transform: translateY(12px); transition: all .6s cubic-bezier(.2,.9,.3,1) }
+  .reveal.active{opacity:1; transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">JW</div>
+      <div>
+        <div style="font-weight:700">Jhon W. Colqui Meza</div>
+        <div style="font-size:0.85rem;color:var(--muted)">Docente de Aula · Innovación Pedagógica</div>
+      </div>
+    </div>
+
+    <nav aria-label="Principal">
+      <a href="#sobre" class="nav-link">Sobre mí</a>
+      <a href="#funciones" class="nav-link">Funciones (MINEDU)</a>
+      <a href="#portafolio" class="nav-link">Portafolio</a>
+      <a href="#contacto" class="nav-link">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" role="main">
+  <section class="hero">
+    <div class="card intro reveal">
+      <h1>Jhon W. Colqui Meza — <span class="typed" id="typed-title">Docente de Innovación Pedagógica</span></h1>
+      <div class="role">Licenciado en Educación Secundaria (Computación e Informática) · UNDAC - Pasco<br>
+      Magíster en Tecnología Educativa y Competencias Digitales · UNIR (México)</div>
+
+      <p class="lead">Diseño y lidero proyectos de integración tecnológica en el aula, formaciones docentes y recursos digitales para mejorar los procesos de enseñanza-aprendizaje y la gestión pedagógica.</p>
+
+      <div class="badges">
+        <span class="badge">Diseño curricular (CNEB)</span>
+        <span class="badge">Talleres IA aplicada a la docencia</span>
+        <span class="badge">Gamificación y juegos educativos</span>
+        <span class="badge">Khan Academy · Plataformas educativas</span>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <button class="btn" id="open-contact">Contactar</button>
+        <a class="btn" href="#portafolio" style="background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.03)">Ver portafolio</a>
+      </div>
+    </div>
+
+    <aside class="card profile reveal" aria-label="Perfil">
+      <div class="avatar">
+        <div>
+          <div class="initials">JW</div>
+          <div style="color:var(--muted); margin-top:8px; font-size:0.92rem">Docente de aula · Innovación y tecnologías educativas</div>
+        </div>
+      </div>
+      <div class="meta">
+        <p><strong>Ubicación:</strong> Lima, Perú</p>
+        <p><strong>Especialidad:</strong> Computación e Informática · Educación Secundaria</p>
+        <p><strong>Formación:</strong> Lic. (UNDAC Pasco) · Magíster (UNIR México)</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:tu.email@ejemplo.com" class="badge">tu.email@ejemplo.com</a>
+        <a href="#" class="badge">LinkedIn</a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- FUNCIONES -->
+  <section id="funciones" class="card reveal">
+    <h2>Funciones (según MINEDU) y enfoque en innovación</h2>
+    <p class="lead">Construí este portafolio alineado a las funciones y responsabilidades establecidas por el Ministerio de Educación del Perú: planificación pedagógica, ejecución de procesos de enseñanza-aprendizaje y evaluación formativa; mejora continua y desarrollo profesional; y uso de recursos y tecnologías para la calidad educativa.</p>
+    <div class="func-list">
+      <div class="func"><strong>Planificación y diseño curricular</strong> - Desarrollo de unidades y secuencias didácticas alineadas al Currículo Nacional (CNEB) y a las competencias esperadas para cada ciclo. :contentReference[oaicite:1]{index=1}</div>
+
+      <div class="func"><strong>Enseñanza y procesos pedagógicos</strong> - Implementación de estrategias didácticas, clases activas y uso de recursos digitales para maximizar la comprensión y la participación estudiantil. :contentReference[oaicite:2]{index=2}</div>
+
+      <div class="func"><strong>Evaluación y portafolio docente</strong> - Registro de evidencias, diseño de instrumentos de evaluación formativa y desarrollo de portafolios para la evaluación docente y reflexión profesional. :contentReference[oaicite:3]{index=3}</div>
+
+      <div class="func"><strong>Gestión y liderazgo educativo</strong> - Coordinación con la comunidad educativa, formación de docentes y participación en proyectos institucionales. :contentReference[oaicite:4]{index=4}</div>
+
+      <div class="func"><strong>Integración de TIC y recursos</strong> - Creación de materiales digitales, uso de plataformas (Khan Academy, LMS), desarrollo de juegos y entornos virtuales para el aprendizaje. </div>
+
+      <div class="func"><strong>Desarrollo profesional continuo</strong> - Formación y actualización docente para articular prácticas pedagógicas innovadoras y centradas en el estudiante. :contentReference[oaicite:5]{index=5}</div>
+    </div>
+    <p style="margin-top:12px; color:var(--muted); font-size:0.92rem">Fuentes: Marco del Buen Desempeño Docente y Currículo Nacional del MINEDU. :contentReference[oaicite:6]{index=6}</p>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portafolio" class="reveal">
+    <h2>Portafolio de proyectos</h2>
+    <p class="lead">Proyectos diseñados y ejecutados como docente de innovación pedagógica. Usa los filtros para ver por función del MINEDU.</p>
+
+    <div class="controls">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="planificacion">Planificación</button>
+      <button class="filter-btn" data-filter="ensenanza">Enseñanza</button>
+      <button class="filter-btn" data-filter="tic">TIC / Juegos</button>
+      <button class="filter-btn" data-filter="formacion">Formación</button>
+    </div>
+
+    <div class="grid" id="projects">
+      <!-- Project 1 -->
+      <div class="project" data-tags="enseñanza tic">
+        <div class="card-inner">
+          <div class="front card">
+            <h3>Juego interactivo: Multiplicación (HTML + PHP)</h3>
+            <p>Juego para primaria con niveles, puntaje y registro de avance (compatible con XAMPP). Implementé exportes y reportes para docentes.</p>
+            <div style="margin-top:10px"><button class="btn open-proj" data-title="Juego interactivo: Multiplicación" data-desc="Juego educativo web con niveles, puntajes, guardado de jugadores y reportes. Compatible con XAMPP y exportación a Excel.">Ver</button></div>
+          </div>
+          <div class="back card">
+            <strong>Rol:</strong> Diseño e implementación (TIC / Enseñanza)<br>
+            <strong>Impacto:</strong> Mejor engagement y práctica automatizada de multiplicaciones con seguimiento por docente.
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project" data-tags="formacion gestion">
+        <div class="card-inner">
+          <div class="front card">
+            <h3>Taller: IA aplicada a la docencia</h3>
+            <p>Curso corto para docentes sobre uso de IA generativa en la gestión pedagógica, planificación y retroalimentación.</p>
+            <div style="margin-top:10px"><button class="btn open-proj" data-title="Taller: IA aplicada a la docencia" data-desc="Formación para docentes: integración de IA en planificación, evaluación formativa y diseño de recursos digitales.">Ver</button></div>
+          </div>
+          <div class="back card">
+            <strong>Rol:</strong> Facilitador y diseñador de materiales.<br>
+            <strong>Resultado:</strong> Instrumentos y rúbricas adaptadas para portafolios digitales.
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project" data-tags="planificacion evaluacion">
+        <div class="card-inner">
+          <div class="front card">
+            <h3>Unidad didáctica: Funciones lineales (2° secundaria)</h3>
+            <p>Secuencia didáctica alineada al CNEB con evaluación formativa, GIA y actividades prácticas (uso de Khan Academy como recurso de apoyo).</p>
+            <div style="margin-top:10px"><button class="btn open-proj" data-title="Unidad: Funciones lineales" data-desc="Unidad didáctica con objetivos CNEB, criterios de evaluación y recursos digitales (Khan Academy).">Ver</button></div>
+          </div>
+          <div class="back card">
+            <strong>Rol:</strong> Diseño curricular y material digital.<br>
+            <strong>Impacto:</strong> Mejora en la comprensión de relaciones y representación gráfica.
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project" data-tags="tic gestion">
+        <div class="card-inner">
+          <div class="front card">
+            <h3>Sistema de autorriego en el colegio (Propuesta STEAM)</h3>
+            <p>Proyecto interdisciplinario (Ciencia y Tecnología) con componentes prácticos, circuitos eléctricos y programación básica para 6° primaria.</p>
+            <div style="margin-top:10px"><button class="btn open-proj" data-title="Sistema de autorriego" data-desc="Proyecto STEAM aplicado en la escuela: diseño, circuitos y prototipado con evidencias de aula.">Ver</button></div>
+          </div>
+          <div class="back card">
+            <strong>Rol:</strong> Coordinación y evaluación por competencias.<br>
+            <strong>Impacto:</strong> Conexión práctica entre teoría y aplicación local.
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project" data-tags="formacion evaluacion">
+        <div class="card-inner">
+          <div class="front card">
+            <h3>Informe de capacitación: Competencias digitales</h3>
+            <p>Informe colegiado sobre talleres de uso de plataformas (PerúEduca, EducaRed) y recomendaciones para la mejora de infraestructura y formación docente.</p>
+            <div style="margin-top:10px"><button class="btn open-proj" data-title="Informe de capacitación" data-desc="Documento y plan de mejora para capacitaciones en competencias digitales y uso de recursos por el MINEDU.">Ver</button></div>
+          </div>
+          <div class="back card">
+            <strong>Rol:</strong> Autor y evaluador del taller.<br>
+            <strong>Resultado:</strong> Roadmap de formación y uso de recursos digitales.
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project" data-tags="tic planificacion">
+        <div class="card-inner">
+          <div class="front card">
+            <h3>Integración Khan Academy en matemática</h3>
+            <p>Diseño de rutas de aprendizaje integradas con el currículo y actividades asincrónicas con retroalimentación digital.</p>
+            <div style="margin-top:10px"><button class="btn open-proj" data-title="Khan Academy · Rutas" data-desc="Rutas de aprendizaje y actividades de seguimiento para matemáticas usando Khan Academy integradas al CNEB.">Ver</button></div>
+          </div>
+          <div class="back card">
+            <strong>Rol:</strong> Diseño y acompañamiento docente.<br>
+            <strong>Impacto:</strong> Aumento de tiempo on-task y personalización del aprendizaje.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto" class="card reveal">
+    <h2>Contacto</h2>
+    <p class="lead">¿Te interesa una formación, asesoramiento para tu I.E. o colaborar en proyectos de innovación educativa? Escríbeme.</p>
+    <form id="contactForm" style="display:grid; gap:8px; grid-template-columns:1fr 1fr;">
+      <input name="nombre" placeholder="Tu nombre" required style="padding:10px;border-radius:8px;background:#03122a;border:1px solid rgba(255,255,255,0.02);color:#eaf6ff"/>
+      <input name="email" placeholder="Correo" required style="padding:10px;border-radius:8px;background:#03122a;border:1px solid rgba(255,255,255,0.02);color:#eaf6ff"/>
+      <textarea name="mensaje" placeholder="Mensaje" required style="grid-column:1/-1;padding:12px;border-radius:8px;background:#03122a;border:1px solid rgba(255,255,255,0.02);color:#eaf6ff"></textarea>
+      <button type="submit" class="btn" style="grid-column:1/-1">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <footer class="reveal">
+    <div style="max-width:var(--maxwidth); margin:0 auto;">
+      <small>© <span id="year"></span> Jhon W. Colqui Meza · Docente de aula de innovación pedagógica · Lima, Perú</small>
+    </div>
+  </footer>
+</main>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button id="closeModal" style="float:right;background:transparent;border:0;color:var(--muted);font-weight:700">✕</button>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc" style="color:var(--muted)"></p>
+    <div style="margin-top:12px">
+      <strong>Herramientas:</strong> Documentos, presentaciones, prototipos en Tinkercad, juegos HTML/PHP, GIA y rúbricas.
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   UI INTERACTIONS + EFFECTS
+   ========================= */
+
+/* Helper: smooth scroll for nav */
+document.querySelectorAll('a.nav-link').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    document.querySelector(href).scrollIntoView({behavior:'smooth', block:'start'});
+    document.querySelectorAll('a.nav-link').forEach(n=>n.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+/* Typed effect (simple) */
+const titles = [
+  "Docente de Innovación Pedagógica",
+  "Diseñador de Unidades Didácticas",
+  "Facilitador en Tecnologías Educativas",
+  "Desarrollador de Juegos Educativos"
+];
+let ti = 0, ci = 0;
+function typeLoop(){
+  const el = document.getElementById('typed-title');
+  const full = titles[ti];
+  el.textContent = full.slice(0, ci);
+  ci++;
+  if(ci > full.length+10){
+    ci = 0; ti = (ti+1) % titles.length;
+  }
+  setTimeout(typeLoop, 100);
+}
+typeLoop();
+
+/* Reveal on scroll */
+const reveals = document.querySelectorAll('.reveal');
+function onScrollReveal(){
+  reveals.forEach(r=>{
+    const rect = r.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 60){
+      r.classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll', onScrollReveal);
+onScrollReveal();
+
+/* Filters */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projects = document.querySelectorAll('.project');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    projects.forEach(p=>{
+      if(f === 'all'){ p.style.display='block'; return; }
+      const tags = p.dataset.tags || '';
+      if(tags.indexOf(f) !== -1) p.style.display='block'; else p.style.display='none';
+    });
+  });
+});
+
+/* Modal open */
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+document.querySelectorAll('.open-proj').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    modal.classList.add('open');
+    modalTitle.textContent = b.dataset.title;
+    modalDesc.textContent = b.dataset.desc + " (Evidencias: plan de clase, rúbrica, registro y reportes de implementación).";
+  });
+});
+document.getElementById('closeModal').addEventListener('click', ()=> modal.classList.remove('open'));
+modal.addEventListener('click', (e)=> { if(e.target === modal) modal.classList.remove('open') } );
+
+/* Contact form (simulado) */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  alert('Gracias. Mensaje enviado (simulación). Reemplaza la acción por tu backend o mailto real.');
+  this.reset();
+});
+
+/* Set year */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Small accessibility: enable keyboard open-contact */
+document.getElementById('open-contact').addEventListener('click', ()=>{
+  document.querySelector('#contacto textarea').focus();
+});
+
+/* Tiny interaction: flip card on click for mobile */
+projects.forEach(p=>{
+  p.addEventListener('click', ()=> {
+    const inner = p.querySelector('.card-inner');
+    if(window.innerWidth < 900){
+      inner.style.transform = inner.style.transform ? '' : 'rotateY(180deg)';
+      setTimeout(()=> inner.style.transform = '', 2200);
+    }
+  });
+});
+</script>
+
+</body>
 </html>
